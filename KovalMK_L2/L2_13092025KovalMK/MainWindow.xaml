@@ -1,0 +1,67 @@
+﻿<Window x:Name="MainWindow1" x:Class="L2_13092025KovalMK.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:L2_13092025KovalMK"
+        mc:Ignorable="d"
+        Title="lab2" Height="450" Width="800" Background="White">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Background="White" BorderBrush="Navy" BorderThickness="1">
+            <MenuItem Header="Settings">
+                <MenuItem Header="_Change Background" MouseEnter="Menu_MouseEnter" MouseLeave="Menu_MouseLeave">
+                    <MenuItem Header="White" Click="Background_White" />
+                    <MenuItem Header="Blue" Click="Background_LightBlue" />
+                    <MenuItem Header="Beige" Click="Background_Beige" />
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="_Draw" Click="OpenDraw" 
+          MouseEnter="Menu_MouseEnter" MouseLeave="Menu_MouseLeave"/>
+
+            <MenuItem Header="_About" Click="MenuItem_Clicki" 
+                      MouseEnter="Menu_MouseEnter" MouseLeave="Menu_MouseLeave"/>
+
+            <MenuItem Header="_Close" Click="MenuItem_ClickC"
+                      MouseEnter="Menu_MouseEnter" MouseLeave="Menu_MouseLeave"/>
+        </Menu>
+
+        <ToolBar DockPanel.Dock="Top" Background="#f3f3f3" Height="41">
+            <Button ToolTip="Blue" Click="Background_LightBlue"
+                    MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave">
+                <Image Source="colorsB.png"/>
+            </Button>
+
+            <Button ToolTip="White" Click="Background_White"
+        MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave">
+                <Image Source="colorsW.png"/>
+            </Button>
+
+            <Button ToolTip="Beige" Click="Background_Beige"
+        MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave">
+                <Image Source="colorsBB.png"/>
+            </Button>
+
+            <Button ToolTip="About" Click="MenuItem_Clicki"
+                    MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave">
+                <Image Source="i.png"/>
+            </Button>
+
+            <Separator/>
+
+            <Button ToolTip="Close" Click="MenuItem_ClickC"
+                    MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave">
+                <Image Source="delete.png" />
+            </Button>
+        </ToolBar>
+        <StatusBar DockPanel.Dock="Bottom" Height="20">
+            <StatusBarItem Height="20" RenderTransformOrigin="0.502,4.103">
+                <TextBlock x:Name="StatusText" Text="Done" />
+            </StatusBarItem>
+        </StatusBar>
+        <Grid Background="{Binding Background, RelativeSource={RelativeSource AncestorType=Window}}">
+        </Grid>
+
+    </DockPanel>
+</Window>
+
